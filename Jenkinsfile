@@ -2,25 +2,24 @@ pipeline {
     agent any
 
     environment {
-        JAVA_HOME = 'C:\\Program Files\\Java\\jdk-17'
-        JMETER_HOME = 'C:\\Tools\\apache-jmeter-5.6.3'
-        PATH = "${JAVA_HOME}\\bin;${JMETER_HOME}\\bin;${env.PATH}"
-    }
+        JAVA_HOME = "/Library/Java/JavaVirtualMachines/jdk-21.jdk/Contents/Home"
+        JMETER_HOME = '/usr/local/opt/jmeter/bin/jmeter'
+        PATH = "${JAVA_HOME}/bin:${JMETER_HOME}/bin:${env.PATH}"    }
 
     tools {
-        maven 'Maven3'
+        maven 'Maven 3.9.11'
     }
 
     stages {
         stage('Build') {
             steps {
-                bat 'mvn clean install'
+                sh 'mvn clean install'
             }
         }
 
         stage('Non-Functional Test') {
             steps {
-                bat 'jmeter -n -t tests/performance/demo.jmx -l result.jtl'
+                sh 'jmeter -n -t tests/performance/demo.jmx -l result.jtl'
             }
         }
     }
